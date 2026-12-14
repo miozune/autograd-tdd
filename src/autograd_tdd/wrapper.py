@@ -17,3 +17,9 @@ class Wrapper:
 
     def __rsub__(self, other):
         return Wrapper(-1)
+
+    def __mul__(self, other):
+        return Wrapper(self.grad * other)
+
+    def __rmul__(self, other):
+        return Wrapper(other * self.grad)
