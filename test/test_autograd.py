@@ -21,6 +21,9 @@ def add_constant_right(x):
 def add_variable_twice(x):
     return x + x
 
+def add_variable_three_times(x):
+    return x + x + x
+
 # ---------- Tests ----------
 
 def test_grad_is_defined():
@@ -49,7 +52,12 @@ def test_add_constant():
     assert g2(1) == 1
     assert g2(3) == 1
 
-def test_add_variable():
+def test_add_variable_twice():
     g = grad(add_variable_twice)
     assert g(1) == 2
     assert g(3) == 2
+
+def test_add_variable_three_times():
+    g = grad(add_variable_three_times)
+    assert g(1) == 3
+    assert g(3) == 3
