@@ -19,6 +19,9 @@ def add_constant_left(x):
 def add_constant_right(x):
     return 1 + x
 
+def add_variable(x):
+    return x + x
+
 # ---------- Tests ----------
 
 def test_grad_is_defined():
@@ -46,3 +49,8 @@ def test_add_constant():
     g2 = grad(add_constant_right)
     assert g2(1) == 1
     assert g2(3) == 1
+
+def test_add_variable():
+    g = grad(add_variable)
+    assert g(1) == 2
+    assert g(3) == 2
