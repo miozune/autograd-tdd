@@ -12,3 +12,6 @@ class Wrapper:
 
     def __sub__(self, other):
         return self
+
+    def __rsub__(self, other):
+        return Wrapper(-1)

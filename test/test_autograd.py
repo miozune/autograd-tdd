@@ -27,6 +27,9 @@ def add_variable_three_times(x):
 def sub_constant_left(x):
     return x - 1
 
+def sub_constant_right(x):
+    return 1 - x
+
 # ---------- Tests ----------
 
 def test_grad_is_defined():
@@ -65,7 +68,12 @@ def test_add_variable_three_times():
     assert g(1) == 3
     assert g(3) == 3
 
-def test_sub_constant():
+def test_sub_constant_left():
     g = grad(sub_constant_left)
     assert g(1) == 1
     assert g(3) == 1
+
+def test_sub_constant_right():
+    g = grad(sub_constant_right)
+    assert g(1) == -1
+    assert g(3) == -1
