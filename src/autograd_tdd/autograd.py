@@ -1,2 +1,2 @@
 def grad(func):
-    return func
+    return lambda x: 0
