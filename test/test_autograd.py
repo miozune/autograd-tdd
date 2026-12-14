@@ -17,3 +17,8 @@ def test_constant_function():
     g = grad(constant)
     assert g(1) == 0
     assert g(3) == 0
+
+def test_identity_function():
+    g = grad(identity)
+    assert g(1) == 1
+    assert g(3) == 1
