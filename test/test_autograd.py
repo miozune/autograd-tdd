@@ -1,5 +1,7 @@
 from collections.abc import Callable
 
+import numpy as np
+
 from autograd_tdd.autograd import grad
 
 
@@ -12,6 +14,10 @@ def identity(x):
 def test_grad_is_defined():
     g = grad(identity)
     assert isinstance(g, Callable)
+
+def test_grad_returns_float64():
+    g = grad(identity)
+    assert isinstance(g(1), np.float64)
 
 def test_constant_function():
     g = grad(constant)

@@ -1,7 +1,10 @@
+import numpy as np
+
+
 def grad(func):
     def wrapped(x):
         ret = func(Wrapper())
-        return 1 if isinstance(ret, Wrapper) else 0
+        return np.float64(1) if isinstance(ret, Wrapper) else np.float64(0)
 
     return wrapped
 
