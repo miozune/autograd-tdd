@@ -11,6 +11,8 @@ class Wrapper:
         return self
 
     def __sub__(self, other):
+        if isinstance(other, Wrapper):
+            return Wrapper(self.grad - other.grad)
         return self
 
     def __rsub__(self, other):

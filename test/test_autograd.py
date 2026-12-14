@@ -30,6 +30,9 @@ def sub_constant_left(x):
 def sub_constant_right(x):
     return 1 - x
 
+def sub_variable(x):
+    return x - x
+
 # ---------- Tests ----------
 
 def test_grad_is_defined():
@@ -77,3 +80,8 @@ def test_sub_constant_right():
     g = grad(sub_constant_right)
     assert g(1) == -1
     assert g(3) == -1
+
+def test_sub_variable():
+    g = grad(sub_variable)
+    assert g(1) == 0
+    assert g(3) == 0
