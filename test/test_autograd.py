@@ -4,7 +4,6 @@ import numpy as np
 
 from autograd_tdd.autograd import grad
 
-
 # ---------- Helperes ----------
 
 def constant(x):
@@ -19,7 +18,7 @@ def add_constant_left(x):
 def add_constant_right(x):
     return 1 + x
 
-def add_variable(x):
+def add_variable_twice(x):
     return x + x
 
 # ---------- Tests ----------
@@ -51,6 +50,6 @@ def test_add_constant():
     assert g2(3) == 1
 
 def test_add_variable():
-    g = grad(add_variable)
+    g = grad(add_variable_twice)
     assert g(1) == 2
     assert g(3) == 2

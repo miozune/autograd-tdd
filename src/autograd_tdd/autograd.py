@@ -1,5 +1,7 @@
 import numpy as np
 
+from .wrapper import Wrapper
+
 
 def grad(func):
     def wrapped(x):
@@ -10,15 +12,3 @@ def grad(func):
             return np.float64(0)
 
     return wrapped
-
-class Wrapper:
-    def __init__(self) -> None:
-        self.grad = np.float64(1)
-
-    def __add__(self, other):
-        if isinstance(other, Wrapper):
-            self.grad = self.grad + other.grad
-        return self
-
-    def __radd__(self, other):
-        return self
