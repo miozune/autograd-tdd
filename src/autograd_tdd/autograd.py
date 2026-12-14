@@ -5,7 +5,7 @@ from .wrapper import Wrapper
 
 def grad(func):
     def wrapped(x):
-        ret = func(Wrapper(np.float64(1)))
+        ret = func(Wrapper(x, np.float64(1)))
         if isinstance(ret, Wrapper):
             return ret.grad
         else:

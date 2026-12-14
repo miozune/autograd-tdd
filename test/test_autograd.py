@@ -39,6 +39,9 @@ def mul_constant_left(x):
 def mul_constant_right(x):
     return 2 * x
 
+def mul_variable(x):
+    return x * x
+
 # ---------- Tests ----------
 
 def test_grad_is_defined():
@@ -99,3 +102,8 @@ def test_mul_constant():
     g2 = grad(mul_constant_right)
     assert g2(1) == 2
     assert g2(3) == 2
+
+def test_mul_variable():
+    g = grad(mul_variable)
+    assert g(1) == 2
+    assert g(3) == 6
