@@ -9,3 +9,6 @@ class Wrapper:
 
     def __radd__(self, other):
         return self
+
+    def __sub__(self, other):
+        return self
