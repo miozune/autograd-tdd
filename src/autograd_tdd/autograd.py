@@ -11,3 +11,9 @@ def grad(func):
 class Wrapper:
     def __init__(self) -> None:
         pass
+
+    def __add__(self, other):
+        return self
+
+    def __radd__(self, other):
+        return self

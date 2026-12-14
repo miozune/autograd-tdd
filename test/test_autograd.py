@@ -5,11 +5,21 @@ import numpy as np
 from autograd_tdd.autograd import grad
 
 
+# ---------- Helperes ----------
+
 def constant(x):
     return 1
 
 def identity(x):
     return x
+
+def add_constant_left(x):
+    return x + 1
+
+def add_constant_right(x):
+    return 1 + x
+
+# ---------- Tests ----------
 
 def test_grad_is_defined():
     g = grad(identity)
@@ -28,3 +38,11 @@ def test_identity_function():
     g = grad(identity)
     assert g(1) == 1
     assert g(3) == 1
+
+def test_add_constant():
+    g1 = grad(add_constant_left)
+    assert g1(1) == 1
+    assert g1(3) == 1
+    g2 = grad(add_constant_right)
+    assert g2(1) == 1
+    assert g2(3) == 1
