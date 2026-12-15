@@ -4,25 +4,27 @@ class Wrapper:
         self.grad = grad
 
     def __add__(self, other):
-        if isinstance(other, Wrapper):
-            return Wrapper(self.x, self.grad + other.grad)
-        return self
+        other = _wrap(other)
+        return Wrapper(self.x, self.grad + other.grad)
 
     def __radd__(self, other):
         return self
 
     def __sub__(self, other):
-        if isinstance(other, Wrapper):
-            return Wrapper(self.x, self.grad - other.grad)
-        return self
+        other = _wrap(other)
+        return Wrapper(self.x, self.grad - other.grad)
 
     def __rsub__(self, other):
         return Wrapper(self.x, -1)
 
     def __mul__(self, other):
-        if isinstance(other, Wrapper):
-            return Wrapper(self.x, self.grad * other.x + self.x * other.grad)
-        return Wrapper(self.x, self.grad * other)
+        other = _wrap(other)
+        return Wrapper(self.x, self.grad * other.x + self.x * other.grad)
 
     def __rmul__(self, other):
         return Wrapper(self.x, other * self.grad)
+
+def _wrap(x):
+    if isinstance(x, Wrapper):
+        return x
+    return Wrapper(x, 0)
