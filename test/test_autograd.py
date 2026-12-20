@@ -235,8 +235,12 @@ def test_log_two():
     g = grad(log_two)
     assert g(1) == pytest.approx(1/np.log(2))
     assert g(3) == pytest.approx(1/(3*np.log(2)))
+    with pytest.raises(ValueError):
+        g(0)
 
 def test_ln():
     g = grad(ln)
     assert g(1) == 1
     assert g(3) == pytest.approx(1/3)
+    with pytest.raises(ValueError):
+        g(0)
