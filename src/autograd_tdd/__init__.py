@@ -24,6 +24,9 @@ class Dual:
             self.deriv * other.value + self.value * other.deriv,
         )
 
+    def __truediv__(self, other):
+        return Dual(self.value / other, self.deriv / other)
+
     def __neg__(self):
         return Dual(-self.value, -self.deriv)
 

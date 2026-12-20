@@ -63,3 +63,8 @@ def test_mul_constant(n):
 @pytest.mark.parametrize("x", [-2.0, 0.0, 3.0])
 def test_mul_self(x):
     assert value_and_grad(lambda x: x * x)(x) == (x * x, 2 * x)
+
+
+@pytest.mark.parametrize("n", [-2.0, 4.0])
+def test_div_constant(n):
+    assert value_and_grad(lambda x: x / n)(3.0) == (3.0 / n, 1 / n)
