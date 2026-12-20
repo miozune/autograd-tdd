@@ -53,6 +53,9 @@ def div_zero(x):
 def div_variable(x):
     return 2 / x
 
+def div_input(x):
+    return x / x
+
 # ---------- Tests ----------
 
 def test_grad_is_defined():
@@ -133,3 +136,8 @@ def test_div_variable():
     g = grad(div_variable)
     assert g(1) == -2
     assert g(3) == pytest.approx(-2/9)
+
+def test_div_input():
+    g = grad(div_input)
+    assert g(1) == 0
+    assert g(3) == 0
