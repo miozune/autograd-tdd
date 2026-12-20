@@ -39,10 +39,10 @@ class Dual:
 
     def __pow__(self, other):
         other = _lift(other)
+        if other.deriv != 0 and self.value < 0:
+            raise ValueError("base must be non-negative")
         value = self.value**other.value
         if other.deriv != 0:
-            if self.value < 0:
-                raise ValueError("base must be non-negative")
             if self.value == 0:
                 return Dual(value, 0)
         deriv = np.float64(0)

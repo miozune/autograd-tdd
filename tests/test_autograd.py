@@ -115,3 +115,9 @@ def test_pow_self_positive(x):
 
 def test_pow_self_zero():
     assert grad(lambda x: x**x)(0.0) == 0.0
+
+
+@pytest.mark.parametrize("x", [-0.5, -2.0])
+def test_pow_self_negative(x):
+    with pytest.raises(ValueError):
+        grad(lambda x: x**x)(x)
