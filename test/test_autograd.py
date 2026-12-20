@@ -56,6 +56,18 @@ def div_variable(x):
 def div_input(x):
     return x / x
 
+def cube(x):
+    return x ** 3
+
+def square_inverse(x):
+    return x ** -2
+
+def power_one(x):
+    return x ** 1
+
+def power_zero(x):
+    return x ** 0
+
 # ---------- Tests ----------
 
 def test_grad_is_defined():
@@ -139,5 +151,25 @@ def test_div_variable():
 
 def test_div_input():
     g = grad(div_input)
+    assert g(1) == 0
+    assert g(3) == 0
+
+def test_cube():
+    g = grad(cube)
+    assert g(1) == 3
+    assert g(3) == 27
+
+def test_square_inverse():
+    g = grad(square_inverse)
+    assert g(1) == -2
+    assert g(3) == pytest.approx(-2/27)
+
+def test_power_one():
+    g = grad(power_one)
+    assert g(1) == 1
+    assert g(3) == 1
+
+def test_power_zero():
+    g = grad(power_zero)
     assert g(1) == 0
     assert g(3) == 0
