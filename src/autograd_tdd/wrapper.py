@@ -39,6 +39,8 @@ class Wrapper:
 
     def __pow__(self, other):
         other = _wrap(other)
+        if self.x == 0:
+            return 0
         return Wrapper(self.x, self.x ** other.x * (other.grad * np.log(self.x) + other.x * self.grad / self.x))
 
     def __rpow__(self, other):
