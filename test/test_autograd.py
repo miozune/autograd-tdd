@@ -80,6 +80,9 @@ def exp_one(x):
 def exp_zero(x):
     return 0 ** x
 
+def exp_negative(x):
+    return -2 ** x
+
 # ---------- Tests ----------
 
 def test_grad_is_defined():
@@ -205,3 +208,8 @@ def test_exp_zero():
     g = grad(exp_zero)
     assert g(1) == 0
     assert g(3) == 0
+
+def test_exp_negative():
+    g = grad(exp_negative)
+    with pytest.raises(ValueError):
+        g(1)
