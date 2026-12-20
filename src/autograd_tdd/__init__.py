@@ -18,7 +18,11 @@ class Dual:
         return _lift(other) - self
 
     def __mul__(self, other):
-        return Dual(self.value * other, self.deriv * other)
+        other = _lift(other)
+        return Dual(
+            self.value * other.value,
+            self.deriv * other.value + self.value * other.deriv,
+        )
 
     def __neg__(self):
         return Dual(-self.value, -self.deriv)
