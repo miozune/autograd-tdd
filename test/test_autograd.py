@@ -306,5 +306,5 @@ def test_complex_function_4():
 def test_complex_function_5():
     g = grad(complex_function_1)
     assert g(0) == pytest.approx(0)
-    assert g(1) == pytest.approx(1/(2**1/2))
-    assert g(3) == pytest.approx(3/(10**1/2))
+    assert g(1) == pytest.approx(1/(2**.5))
+    assert g(3) == pytest.approx(3/(10**.5))
