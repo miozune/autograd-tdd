@@ -24,6 +24,9 @@ class Wrapper:
     def __rmul__(self, other):
         return Wrapper(self.x, other * self.grad)
 
+    def __truediv__(self, other):
+        return Wrapper(self.x, 1/other)
+
 def _wrap(x):
     if isinstance(x, Wrapper):
         return x
