@@ -43,12 +43,12 @@ class Dual:
 
     def __pow__(self, other):
         other = _lift(other)
-        if other.deriv != 0 and self.value < 0:
-            raise ValueError("base must be non-negative")
-        value = self.value**other.value
         if other.deriv != 0:
+            if self.value < 0:
+                raise ValueError("base must be non-negative")
             if self.value == 0:
-                return Dual(value, 0)
+                return Dual(self.value**other.value, 0)
+        value = self.value**other.value
         deriv = np.float64(0)
         if self.deriv != 0:
             deriv += other.value * self.value ** (other.value - 1) * self.deriv
@@ -90,31 +90,17 @@ def value_and_grad(f):
     return wrapped
 
 
-def sin(x):
-    x = _lift(x)
-    return Dual(np.sin(x.value), np.cos(x.value) * x.deriv)
+def _elementary(f, df):
+    def wrapped(x):
+        x = _lift(x)
+        return Dual(f(x.value), df(x.value) * x.deriv)
+
+    return wrapped
 
 
-def cos(x):
-    x = _lift(x)
-    return Dual(np.cos(x.value), -np.sin(x.value) * x.deriv)
-
-
-def tan(x):
-    x = _lift(x)
-    return Dual(np.tan(x.value), x.deriv / np.cos(x.value) ** 2)
-
-
-def sinh(x):
-    x = _lift(x)
-    return Dual(np.sinh(x.value), np.cosh(x.value) * x.deriv)
-
-
-def cosh(x):
-    x = _lift(x)
-    return Dual(np.cosh(x.value), np.sinh(x.value) * x.deriv)
-
-
-def tanh(x):
-    x = _lift(x)
-    return Dual(np.tanh(x.value), x.deriv / np.cosh(x.value) ** 2)
+sin = _elementary(np.sin, np.cos)
+cos = _elementary(np.cos, lambda v: -np.sin(v))
+tan = _elementary(np.tan, lambda v: 1 / np.cos(v) ** 2)
+sinh = _elementary(np.sinh, np.cosh)
+cosh = _elementary(np.cosh, np.sinh)
+tanh = _elementary(np.tanh, lambda v: 1 / np.cosh(v) ** 2)
