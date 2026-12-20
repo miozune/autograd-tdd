@@ -17,7 +17,7 @@ def value_and_grad(func):
     def calc_grad(x):
         ret = func(Wrapper(x, np.float64(1)))
         if isinstance(ret, Wrapper):
-            return (ret.x, ret.grad)
+            return (ret.value, ret.grad)
         else:
             return (ret, np.float64(0))
 
