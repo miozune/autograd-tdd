@@ -5,7 +5,7 @@ import pytest
 
 from autograd_tdd.autograd import grad, value_and_grad
 
-# ---------- Helperes ----------
+# ---------- Helpers ----------
 
 def constant(x):
     return 1
