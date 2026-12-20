@@ -86,12 +86,6 @@ def exp_negative(x):
 def exp_self(x):
     return x ** x
 
-def log_two(x):
-    return np.log2(x)
-
-def ln(x):
-    return np.log(x)
-
 # ---------- Tests ----------
 
 def test_grad_is_defined():
@@ -232,14 +226,14 @@ def test_exp_self():
         g(-1)
 
 def test_log_two():
-    g = grad(log_two)
+    g = grad(np.log2)
     assert g(1) == pytest.approx(1/np.log(2))
     assert g(3) == pytest.approx(1/(3*np.log(2)))
     with pytest.raises(ValueError):
         g(0)
 
 def test_ln():
-    g = grad(ln)
+    g = grad(np.log)
     assert g(1) == 1
     assert g(3) == pytest.approx(1/3)
     with pytest.raises(ValueError):
