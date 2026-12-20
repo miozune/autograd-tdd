@@ -5,6 +5,7 @@ class Wrapper:
     def __init__(self, x, grad) -> None:
         self.x = x
         self.grad = grad
+        self.is_constant = False
 
     def __add__(self, other):
         other = _wrap(other)
@@ -41,8 +42,12 @@ class Wrapper:
         other = _wrap(other)
         if self.x == 0:
             return 0
+        print(f'({self.x}, {self.grad}), ({other.x}, {other.grad})')
         if self.x < 0:
-            raise ValueError
+            if other.grad != 0:
+                raise ValueError
+            else:
+                return Wrapper(self.x ** other.x, other.x * self.x ** (other.x-1))
         return Wrapper(self.x ** other.x, self.x ** other.x * (other.grad * np.log(self.x) + other.x * self.grad / self.x))
 
     def __rpow__(self, other):
