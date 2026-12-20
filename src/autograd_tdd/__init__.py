@@ -7,7 +7,12 @@ class Dual:
         self.deriv = np.float64(deriv)
 
     def __add__(self, other):
-        return Dual(self.value + other, self.deriv)
+        other = _lift(other)
+        return Dual(self.value + other.value, self.deriv + other.deriv)
+
+
+def _lift(x):
+    return x if isinstance(x, Dual) else Dual(x, 0)
 
 
 def grad(f):
