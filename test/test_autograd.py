@@ -1,10 +1,10 @@
+import math
 from collections.abc import Callable
 
 import numpy as np
+import pytest
 
 from autograd_tdd.autograd import grad
-
-import pytest
 
 # ---------- Helperes ----------
 
@@ -58,6 +58,33 @@ def div_variable(x):
 
 def div_input(x):
     return x / x
+
+def cube(x):
+    return x ** 3
+
+def square_inverse(x):
+    return x ** -2
+
+def power_one(x):
+    return x ** 1
+
+def power_zero(x):
+    return x ** 0
+
+def exp_two(x):
+    return 2 ** x
+
+def exp_one(x):
+    return 1 ** x
+
+def exp_zero(x):
+    return 0 ** x
+
+def exp_negative(x):
+    return (-2) ** x
+
+def exp_self(x):
+    return x ** x
 
 # ---------- Tests ----------
 
@@ -149,3 +176,51 @@ def test_div_input():
     g = grad(div_input)
     assert g(1) == 0
     assert g(3) == 0
+
+def test_cube():
+    g = grad(cube)
+    assert g(1) == 3
+    assert g(3) == 27
+
+def test_square_inverse():
+    g = grad(square_inverse)
+    assert g(1) == -2
+    assert g(3) == pytest.approx(-2/27)
+
+def test_power_one():
+    g = grad(power_one)
+    assert g(1) == 1
+    assert g(3) == 1
+
+def test_power_zero():
+    g = grad(power_zero)
+    assert g(1) == 0
+    assert g(3) == 0
+
+def test_exp_two():
+    g = grad(exp_two)
+    assert g(1) == pytest.approx(np.log(2)*2)
+    assert g(3) == pytest.approx(np.log(2)*8)
+
+def test_exp_one():
+    g = grad(exp_one)
+    assert g(1) == 0
+    assert g(3) == 0
+
+def test_exp_zero():
+    g = grad(exp_zero)
+    assert g(1) == 0
+    assert g(3) == 0
+
+def test_exp_negative():
+    g = grad(exp_negative)
+    with pytest.raises(ValueError):
+        g(1)
+
+def test_exp_self():
+    g = grad(exp_self)
+    assert g(1) == 1
+    assert g(3) == pytest.approx((np.log(3)+1)*27)
+    assert g(0) == 0
+    with pytest.raises(ValueError):
+        g(-1)
