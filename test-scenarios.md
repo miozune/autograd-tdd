@@ -27,6 +27,6 @@
 - [x] 入力x(<0)に対してxを冪乗する関数を微分すると`ValueError`が発生する
 - [x] 入力x(>0)に対して底n(>0,≠1)の対数関数の微分結果が1/(x log n)である
 - [x] 対数関数の入力が0以下の場合、微分すると`ValueError`が発生する
-- [ ] sin(x)・cos(x)・tan(x)の微分結果がそれぞれcos(x)・-sin(x)・1/cos(2)^2である
-- [ ] sinh(x)・cosh(x)・tanh(x)の微分結果がそれぞれcosh(x)・sinh(x)・1-tanh(x)^2である
+- [ ] sin(x)・cos(x)・tan(x)の微分結果がそれぞれcos(x)・-sin(x)・1/cos(x)^2である
+- [ ] sinh(x)・cosh(x)・tanh(x)の微分結果がそれぞれcosh(x)・sinh(x)・1/cosh(x)^2である
 - [ ] 計算や関数を連鎖的に作用させても正しい微分値が計算できる
