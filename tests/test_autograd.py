@@ -68,3 +68,8 @@ def test_mul_self(x):
 @pytest.mark.parametrize("n", [-2.0, 4.0])
 def test_div_constant(n):
     assert value_and_grad(lambda x: x / n)(3.0) == (3.0 / n, 1 / n)
+
+
+def test_div_by_zero():
+    with pytest.raises(ZeroDivisionError):
+        grad(lambda x: x / 0.0)(3.0)
