@@ -16,3 +16,7 @@ def test_value_and_grad_returns_function_returning_tuple():
 def test_grad_result_is_float64():
     assert isinstance(grad(lambda x: x)(1.0), np.float64)
     assert isinstance(value_and_grad(lambda x: x)(1.0)[1], np.float64)
+
+
+def test_constant_function():
+    assert grad(lambda x: 5.0)(3.0) == 0
