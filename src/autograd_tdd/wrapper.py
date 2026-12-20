@@ -34,6 +34,9 @@ class Wrapper:
     def __pow__(self, other):
         return Wrapper(self.x, other * self.x ** (other-1))
 
+    def __rpow__(self, other):
+        return Wrapper(self.x, )
+
 def _wrap(x):
     if isinstance(x, Wrapper):
         return x

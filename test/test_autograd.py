@@ -182,8 +182,8 @@ def test_power_zero():
 
 def test_exp_two():
     g = grad(exp_two)
-    assert g(1) == pytest.approx(math.log(2)*2)
-    assert g(3) == pytest.approx(math.log(2)*8)
+    assert g(1) == pytest.approx(np.log(2)*2)
+    assert g(3) == pytest.approx(np.log(2)*8)
 
 def test_exp_one():
     g = grad(exp_one)
