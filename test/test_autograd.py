@@ -222,3 +222,5 @@ def test_exp_self():
     assert g(1) == 1
     assert g(3) == pytest.approx((np.log(3)+1)*27)
     assert g(0) == 0
+    with pytest.raises(ValueError):
+        g(-1)
