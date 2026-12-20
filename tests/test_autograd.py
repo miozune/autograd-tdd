@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from autograd_tdd import grad, value_and_grad
+from autograd_tdd import grad, log, value_and_grad
 
 
 def test_grad_returns_function():
@@ -121,3 +121,11 @@ def test_pow_self_zero():
 def test_pow_self_negative(x):
     with pytest.raises(ValueError):
         grad(lambda x: x**x)(x)
+
+
+@pytest.mark.parametrize("n", [0.5, 2.0, np.e, 10.0])
+@pytest.mark.parametrize("x", [0.5, 1.0, 3.0])
+def test_log(x, n):
+    value, dx = value_and_grad(lambda x: log(x, n))(x)
+    assert value == pytest.approx(np.log(x) / np.log(n))
+    assert dx == pytest.approx(1 / (x * np.log(n)))

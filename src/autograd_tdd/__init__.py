@@ -63,6 +63,13 @@ def _lift(x):
     return x if isinstance(x, Dual) else Dual(x, 0)
 
 
+def log(x, base=np.e):
+    x = _lift(x)
+    return Dual(
+        np.log(x.value) / np.log(base), x.deriv / (x.value * np.log(base))
+    )
+
+
 def grad(f):
     return lambda x: value_and_grad(f)(x)[1]
 
