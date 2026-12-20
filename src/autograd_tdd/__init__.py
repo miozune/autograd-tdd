@@ -25,9 +25,17 @@ class Dual:
         )
 
     def __truediv__(self, other):
-        if other == 0:
+        other = _lift(other)
+        if other.value == 0:
             raise ZeroDivisionError("division by zero")
-        return Dual(self.value / other, self.deriv / other)
+        return Dual(
+            self.value / other.value,
+            (self.deriv * other.value - self.value * other.deriv)
+            / other.value**2,
+        )
+
+    def __rtruediv__(self, other):
+        return _lift(other) / self
 
     def __neg__(self):
         return Dual(-self.value, -self.deriv)

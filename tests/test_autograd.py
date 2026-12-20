@@ -73,3 +73,8 @@ def test_div_constant(n):
 def test_div_by_zero():
     with pytest.raises(ZeroDivisionError):
         grad(lambda x: x / 0.0)(3.0)
+
+
+@pytest.mark.parametrize("n", [-2.0, 5.0])
+def test_rdiv_constant(n):
+    assert value_and_grad(lambda x: n / x)(4.0) == (n / 4.0, -n / 16.0)
