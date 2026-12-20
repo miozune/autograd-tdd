@@ -46,6 +46,9 @@ def mul_constant_right(x):
 def mul_variable(x):
     return x * x
 
+def mul_variable_three_times(x):
+    return x * x * x
+
 def div_constant_nonzero(x):
     return x / 2
 
@@ -84,6 +87,21 @@ def exp_negative(x):
 
 def exp_self(x):
     return x ** x
+
+def complex_function_1(x):
+    return np.sin(x**2)
+
+def complex_function_2(x):
+    return np.log(x**2+1)
+
+def complex_function_3(x):
+    return np.log(np.exp(x))
+
+def complex_function_4(x):
+    return np.sin(x)**2 + np.cos(x)**2
+
+def complex_function_5(x):
+    return (x ** 2 + 1) ** .5
 
 # ---------- Tests ----------
 
@@ -159,6 +177,11 @@ def test_mul_variable():
     g = value_and_grad(mul_variable)
     assert g(1) == (1, 2)
     assert g(3) == (9, 6)
+
+def test_mul_variable_three_times():
+    g = grad(mul_variable_three_times)
+    assert g(1) == 3
+    assert g(3) == 27
 
 def test_div_constant():
     g = value_and_grad(div_constant_nonzero)
@@ -258,3 +281,32 @@ def test_trigonometric():
         for v in values:
             g = value_and_grad(func)
             assert g(v) == (pytest.approx(func(v)), pytest.approx(expect(v)))
+
+def test_complex_function_1():
+    g = value_and_grad(complex_function_1)
+    assert g(0) == (0, pytest.approx(0))
+    assert g(1) == (np.sin(1), pytest.approx(2 * np.cos(1)))
+
+def test_complex_function_2():
+    g = value_and_grad(complex_function_2)
+    assert g(0) == (0, pytest.approx(0))
+    assert g(1) == (np.log(2), pytest.approx(1))
+    assert g(3) == (np.log(10), pytest.approx(6/(3**2+1)))
+
+def test_complex_function_3():
+    g = value_and_grad(complex_function_3)
+    assert g(0) == (0, pytest.approx(1))
+    assert g(1) == (1, pytest.approx(1))
+    assert g(3) == (3, pytest.approx(1))
+
+def test_complex_function_4():
+    g = value_and_grad(complex_function_4)
+    assert g(0) == (1, pytest.approx(0))
+    assert g(1) == (1, pytest.approx(0))
+    assert g(3) == (pytest.approx(1), pytest.approx(0))
+
+def test_complex_function_5():
+    g = value_and_grad(complex_function_5)
+    assert g(0) == (1, pytest.approx(0))
+    assert g(1) == (2**.5, pytest.approx(1/(2**.5)))
+    assert g(3) == (10**.5, pytest.approx(3/(10**.5)))
