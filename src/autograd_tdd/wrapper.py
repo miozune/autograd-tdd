@@ -52,6 +52,9 @@ class Wrapper:
             raise ValueError
         return Wrapper(self.x, np.log(other)*other**self.x)
 
+    def exp(self):
+        return Wrapper(self.x, np.exp(self.x))
+
     def log2(self):
         if self.x <= 0:
             raise ValueError
