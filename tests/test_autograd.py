@@ -24,3 +24,7 @@ def test_constant_function():
 
 def test_identity_function():
     assert grad(lambda x: x)(3.0) == 1
+
+
+def test_add_constant():
+    assert value_and_grad(lambda x: x + 2.0)(3.0) == (5.0, 1.0)

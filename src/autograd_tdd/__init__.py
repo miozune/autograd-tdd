@@ -6,6 +6,9 @@ class Dual:
         self.value = np.float64(value)
         self.deriv = np.float64(deriv)
 
+    def __add__(self, other):
+        return Dual(self.value + other, self.deriv)
+
 
 def grad(f):
     return lambda x: value_and_grad(f)(x)[1]
