@@ -4,6 +4,8 @@ import numpy as np
 
 from autograd_tdd.autograd import grad
 
+import pytest
+
 # ---------- Helperes ----------
 
 def constant(x):
@@ -41,6 +43,18 @@ def mul_constant_right(x):
 
 def mul_variable(x):
     return x * x
+
+def div_constant_nonzero(x):
+    return x / 2
+
+def div_zero(x):
+    return x / 0
+
+def div_variable(x):
+    return 2 / x
+
+def div_input(x):
+    return x / x
 
 # ---------- Tests ----------
 
@@ -107,3 +121,23 @@ def test_mul_variable():
     g = grad(mul_variable)
     assert g(1) == 2
     assert g(3) == 6
+
+def test_div_constant():
+    g = grad(div_constant_nonzero)
+    assert g(1) == 1/2
+    assert g(3) == 1/2
+
+def test_div_zero():
+    g = grad(div_zero)
+    with pytest.raises(ZeroDivisionError):
+        g(1)
+
+def test_div_variable():
+    g = grad(div_variable)
+    assert g(1) == -2
+    assert g(3) == pytest.approx(-2/9)
+
+def test_div_input():
+    g = grad(div_input)
+    assert g(1) == 0
+    assert g(3) == 0
