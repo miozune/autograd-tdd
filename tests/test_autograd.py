@@ -111,3 +111,7 @@ def test_pow_self_positive(x):
     value, dx = value_and_grad(lambda x: x**x)(x)
     assert value == pytest.approx(x**x)
     assert dx == pytest.approx((np.log(x) + 1) * x**x)
+
+
+def test_pow_self_zero():
+    assert grad(lambda x: x**x)(0.0) == 0.0

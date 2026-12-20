@@ -40,14 +40,16 @@ class Dual:
     def __pow__(self, other):
         other = _lift(other)
         value = self.value**other.value
+        if other.deriv != 0:
+            if self.value < 0:
+                raise ValueError("base must be non-negative")
+            if self.value == 0:
+                return Dual(value, 0)
         deriv = np.float64(0)
         if self.deriv != 0:
             deriv += other.value * self.value ** (other.value - 1) * self.deriv
         if other.deriv != 0:
-            if self.value < 0:
-                raise ValueError("base must be non-negative")
-            if self.value > 0:
-                deriv += np.log(self.value) * value * other.deriv
+            deriv += np.log(self.value) * value * other.deriv
         return Dual(value, deriv)
 
     def __rpow__(self, other):
