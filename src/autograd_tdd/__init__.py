@@ -10,6 +10,8 @@ class Dual:
         other = _lift(other)
         return Dual(self.value + other.value, self.deriv + other.deriv)
 
+    __radd__ = __add__
+
     def __sub__(self, other):
         other = _lift(other)
         return Dual(self.value - other.value, self.deriv - other.deriv)
@@ -23,6 +25,8 @@ class Dual:
             self.value * other.value,
             self.deriv * other.value + self.value * other.deriv,
         )
+
+    __rmul__ = __mul__
 
     def __truediv__(self, other):
         other = _lift(other)

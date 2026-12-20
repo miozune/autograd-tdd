@@ -175,3 +175,26 @@ def test_hyperbolic(f, expected_f, expected_df, x):
     value, dx = value_and_grad(f)(x)
     assert value == pytest.approx(expected_f(x))
     assert dx == pytest.approx(expected_df(x))
+
+
+@pytest.mark.parametrize(
+    "f, expected_df",
+    [
+        (lambda x: sin(x**2), lambda x: 2 * x * np.cos(x**2)),
+        (lambda x: sin(sin(x)), lambda x: np.cos(np.sin(x)) * np.cos(x)),
+        (lambda x: 3 * sin(2 * x) + 1, lambda x: 6 * np.cos(2 * x)),
+        (lambda x: log(x**2 + 1), lambda x: 2 * x / (x**2 + 1)),
+        (lambda x: 2 ** cos(x), lambda x: -np.log(2) * 2 ** np.cos(x) * np.sin(x)),
+        (
+            lambda x: x * tanh(x) / (1 + x**2),
+            lambda x: (
+                (np.tanh(x) + x / np.cosh(x) ** 2) * (1 + x**2)
+                - x * np.tanh(x) * 2 * x
+            )
+            / (1 + x**2) ** 2,
+        ),
+    ],
+)
+@pytest.mark.parametrize("x", [-1.0, 0.5, 2.0])
+def test_chain(f, expected_df, x):
+    assert grad(f)(x) == pytest.approx(expected_df(x))
