@@ -27,6 +27,9 @@ class Wrapper:
     def __truediv__(self, other):
         return Wrapper(self.x, 1/other)
 
+    def __rtruediv__(self, other):
+        return Wrapper(self.x, -other/(self.x**2))
+
 def _wrap(x):
     if isinstance(x, Wrapper):
         return x
