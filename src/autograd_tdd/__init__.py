@@ -17,6 +17,9 @@ class Dual:
     def __rsub__(self, other):
         return _lift(other) - self
 
+    def __mul__(self, other):
+        return Dual(self.value * other, self.deriv * other)
+
     def __neg__(self):
         return Dual(-self.value, -self.deriv)
 

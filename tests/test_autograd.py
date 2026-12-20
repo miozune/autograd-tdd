@@ -1,4 +1,5 @@
 import numpy as np
+import pytest
 
 from autograd_tdd import grad, value_and_grad
 
@@ -52,3 +53,8 @@ def test_sub_self():
 
 def test_neg():
     assert value_and_grad(lambda x: -x)(3.0) == (-3.0, -1.0)
+
+
+@pytest.mark.parametrize("n", [-2.0, 0.0, 3.0])
+def test_mul_constant(n):
+    assert value_and_grad(lambda x: x * n)(3.0) == (3.0 * n, n)
