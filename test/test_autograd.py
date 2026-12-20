@@ -50,6 +50,9 @@ def div_constant_nonzero(x):
 def div_zero(x):
     return x / 0
 
+def div_variable(x):
+    return 2 / x
+
 # ---------- Tests ----------
 
 def test_grad_is_defined():
@@ -125,3 +128,8 @@ def test_div_zero():
     g = grad(div_zero)
     with pytest.raises(ZeroDivisionError):
         g(1)
+
+def test_div_variable():
+    g = grad(div_variable)
+    assert g(1) == -2
+    assert g(3) == pytest.approx(-2/9)
