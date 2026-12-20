@@ -42,7 +42,6 @@ class Wrapper:
         other = _wrap(other)
         if self.value == 0:
             return 0
-        print(f'({self.value}, {self.grad}), ({other.value}, {other.grad})')
         if self.value < 0:
             if not other.is_constant:
                 raise ValueError
