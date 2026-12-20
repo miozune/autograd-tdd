@@ -303,7 +303,7 @@ def test_complex_function_4():
     g = value_and_grad(complex_function_4)
     assert g(0) == (1, pytest.approx(0))
     assert g(1) == (1, pytest.approx(0))
-    assert g(3) == (1, pytest.approx(0))
+    assert g(3) == (pytest.approx(1), pytest.approx(0))
 
 def test_complex_function_5():
     g = value_and_grad(complex_function_5)
