@@ -25,7 +25,8 @@ class Wrapper:
         return Wrapper(self.x, other * self.grad)
 
     def __truediv__(self, other):
-        return Wrapper(self.x, 1/other)
+        other = _wrap(other)
+        return Wrapper(self.x, (other.x - self.x * other.grad) / (other.x ** 2))
 
     def __rtruediv__(self, other):
         return Wrapper(self.x, -other/(self.x**2))
