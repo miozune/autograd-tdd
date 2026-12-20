@@ -238,3 +238,12 @@ def test_ln():
     assert g(3) == pytest.approx(1/3)
     with pytest.raises(ValueError):
         g(0)
+
+def test_trigonometric():
+    functions = [np.sin, np.cos, np.tan, np.sinh, np.cosh, np.tanh]
+    expects = [np.cos, lambda x: -np.sin(x), lambda x: 1/np.cos(x)**2, np.cosh, np.sinh, lambda x: 1/np.cosh(x)**2]
+    values = [0, np.pi/4, np.pi/2, np.pi, np.pi*2, -np.pi, 1, 3]
+    for func, expect in zip(functions, expects):
+        for v in values:
+            g = grad(func)
+            assert g(v) == pytest.approx(expect(v))
