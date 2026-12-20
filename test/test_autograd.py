@@ -1,10 +1,10 @@
+import math
 from collections.abc import Callable
 
 import numpy as np
+import pytest
 
 from autograd_tdd.autograd import grad
-
-import pytest
 
 # ---------- Helperes ----------
 
@@ -67,6 +67,12 @@ def power_one(x):
 
 def power_zero(x):
     return x ** 0
+
+def exp_two(x):
+    return 2 ** x
+
+def exp_one(x):
+    return 1 ** x
 
 # ---------- Tests ----------
 
@@ -171,5 +177,15 @@ def test_power_one():
 
 def test_power_zero():
     g = grad(power_zero)
+    assert g(1) == 0
+    assert g(3) == 0
+
+def test_exp_two():
+    g = grad(exp_two)
+    assert g(1) == pytest.approx(math.log(2)*2)
+    assert g(3) == pytest.approx(math.log(2)*8)
+
+def test_exp_one():
+    g = grad(exp_one)
     assert g(1) == 0
     assert g(3) == 0
