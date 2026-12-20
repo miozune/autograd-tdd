@@ -48,3 +48,7 @@ def test_rsub_constant():
 
 def test_sub_self():
     assert value_and_grad(lambda x: x - x)(3.0) == (0.0, 0.0)
+
+
+def test_neg():
+    assert value_and_grad(lambda x: -x)(3.0) == (-3.0, -1.0)
