@@ -99,3 +99,18 @@ def cos(x):
 def tan(x):
     x = _lift(x)
     return Dual(np.tan(x.value), x.deriv / np.cos(x.value) ** 2)
+
+
+def sinh(x):
+    x = _lift(x)
+    return Dual(np.sinh(x.value), np.cosh(x.value) * x.deriv)
+
+
+def cosh(x):
+    x = _lift(x)
+    return Dual(np.cosh(x.value), np.sinh(x.value) * x.deriv)
+
+
+def tanh(x):
+    x = _lift(x)
+    return Dual(np.tanh(x.value), x.deriv / np.cosh(x.value) ** 2)

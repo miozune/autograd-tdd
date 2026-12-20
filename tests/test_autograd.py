@@ -1,7 +1,17 @@
 import numpy as np
 import pytest
 
-from autograd_tdd import cos, grad, log, sin, tan, value_and_grad
+from autograd_tdd import (
+    cos,
+    cosh,
+    grad,
+    log,
+    sin,
+    sinh,
+    tan,
+    tanh,
+    value_and_grad,
+)
 
 
 def test_grad_returns_function():
@@ -147,6 +157,21 @@ def test_log_non_positive(x):
 )
 @pytest.mark.parametrize("x", [-1.0, 0.0, 0.5, 2.0])
 def test_trigonometric(f, expected_f, expected_df, x):
+    value, dx = value_and_grad(f)(x)
+    assert value == pytest.approx(expected_f(x))
+    assert dx == pytest.approx(expected_df(x))
+
+
+@pytest.mark.parametrize(
+    "f, expected_f, expected_df",
+    [
+        (sinh, np.sinh, np.cosh),
+        (cosh, np.cosh, np.sinh),
+        (tanh, np.tanh, lambda x: 1 / np.cosh(x) ** 2),
+    ],
+)
+@pytest.mark.parametrize("x", [-1.0, 0.0, 0.5, 2.0])
+def test_hyperbolic(f, expected_f, expected_df, x):
     value, dx = value_and_grad(f)(x)
     assert value == pytest.approx(expected_f(x))
     assert dx == pytest.approx(expected_df(x))
