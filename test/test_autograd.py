@@ -212,6 +212,12 @@ def test_exp_zero():
     assert g(1) == 0
     assert g(3) == 0
 
+def test_numpy_exp():
+    g = grad(np.exp)
+    assert g(0) == pytest.approx(1)
+    assert g(1) == pytest.approx(np.exp(1))
+    assert g(3) == pytest.approx(np.exp(3))
+
 def test_exp_negative():
     g = grad(exp_negative)
     with pytest.raises(ValueError):
