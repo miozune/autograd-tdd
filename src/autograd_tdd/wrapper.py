@@ -38,6 +38,8 @@ class Wrapper:
         return Wrapper(self.x, other * self.x ** (other-1))
 
     def __rpow__(self, other):
+        if other == 0:
+            return Wrapper(self.x, 0)
         return Wrapper(self.x, np.log(other)*other**self.x)
 
 def _wrap(x):
