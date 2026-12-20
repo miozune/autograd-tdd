@@ -74,6 +74,9 @@ def exp_two(x):
 def exp_one(x):
     return 1 ** x
 
+def exp_zero(x):
+    return 0 ** x
+
 # ---------- Tests ----------
 
 def test_grad_is_defined():
@@ -187,5 +190,10 @@ def test_exp_two():
 
 def test_exp_one():
     g = grad(exp_one)
+    assert g(1) == 0
+    assert g(3) == 0
+
+def test_exp_zero():
+    g = grad(exp_zero)
     assert g(1) == 0
     assert g(3) == 0
