@@ -42,6 +42,10 @@ class Dual:
             self.value**other, other * self.value ** (other - 1) * self.deriv
         )
 
+    def __rpow__(self, other):
+        value = other**self.value
+        return Dual(value, np.log(other) * value * self.deriv)
+
     def __neg__(self):
         return Dual(-self.value, -self.deriv)
 
