@@ -104,3 +104,10 @@ def test_rpow_zero():
 def test_rpow_negative_constant(n):
     with pytest.raises(ValueError):
         grad(lambda x: n**x)(3.0)
+
+
+@pytest.mark.parametrize("x", [0.5, 1.0, 3.0])
+def test_pow_self_positive(x):
+    value, dx = value_and_grad(lambda x: x**x)(x)
+    assert value == pytest.approx(x**x)
+    assert dx == pytest.approx((np.log(x) + 1) * x**x)
