@@ -81,7 +81,7 @@ def exp_zero(x):
     return 0 ** x
 
 def exp_negative(x):
-    return -2 ** x
+    return (-2) ** x
 
 # ---------- Tests ----------
 
