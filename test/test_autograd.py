@@ -219,5 +219,5 @@ def test_exp_negative():
 
 def test_exp_self():
     g = grad(exp_self)
-    assert g(1) == pytest.approx(np.log(2))
-    assert g(3) == pytest.approx(np.log(4)*27)
+    assert g(1) == pytest.approx(1)
+    assert g(3) == pytest.approx((np.log(3)+1)*27)
