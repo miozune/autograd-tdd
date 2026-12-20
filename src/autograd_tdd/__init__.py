@@ -10,6 +10,10 @@ class Dual:
         other = _lift(other)
         return Dual(self.value + other.value, self.deriv + other.deriv)
 
+    def __sub__(self, other):
+        other = _lift(other)
+        return Dual(self.value - other.value, self.deriv - other.deriv)
+
 
 def _lift(x):
     return x if isinstance(x, Dual) else Dual(x, 0)
