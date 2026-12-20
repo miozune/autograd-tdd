@@ -115,7 +115,7 @@ def test_sub_variable():
 def test_negate():
     g = grad(negate)
     assert g(1) == -1
-    assert g(3) == -3
+    assert g(3) == -1
 
 def test_mul_constant():
     g1 = grad(mul_constant_left)
