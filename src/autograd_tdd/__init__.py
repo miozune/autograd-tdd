@@ -65,6 +65,8 @@ def _lift(x):
 
 def log(x, base=np.e):
     x = _lift(x)
+    if x.value <= 0:
+        raise ValueError("math domain error")
     return Dual(
         np.log(x.value) / np.log(base), x.deriv / (x.value * np.log(base))
     )

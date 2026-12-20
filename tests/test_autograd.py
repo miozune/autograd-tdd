@@ -129,3 +129,9 @@ def test_log(x, n):
     value, dx = value_and_grad(lambda x: log(x, n))(x)
     assert value == pytest.approx(np.log(x) / np.log(n))
     assert dx == pytest.approx(1 / (x * np.log(n)))
+
+
+@pytest.mark.parametrize("x", [0.0, -1.0])
+def test_log_non_positive(x):
+    with pytest.raises(ValueError):
+        grad(lambda x: log(x, 2.0))(x)
