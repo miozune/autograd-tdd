@@ -17,6 +17,9 @@ class Wrapper:
     def __rsub__(self, other):
         return Wrapper(self.x, -1)
 
+    def __neg__(self):
+        return Wrapper(self.x, -1)
+
     def __mul__(self, other):
         other = _wrap(other)
         return Wrapper(self.x, self.grad * other.x + self.x * other.grad)
