@@ -35,6 +35,9 @@ def sub_constant_right(x):
 def sub_variable(x):
     return x - x
 
+def negate(x):
+    return -x
+
 def mul_constant_left(x):
     return x * 2
 
@@ -108,6 +111,11 @@ def test_sub_variable():
     g = grad(sub_variable)
     assert g(1) == 0
     assert g(3) == 0
+
+def test_negate():
+    g = grad(negate)
+    assert g(1) == -1
+    assert g(3) == -3
 
 def test_mul_constant():
     g1 = grad(mul_constant_left)
