@@ -82,3 +82,8 @@ def test_rdiv_constant(n):
 
 def test_div_self():
     assert value_and_grad(lambda x: x / x)(3.0) == (1.0, 0.0)
+
+
+@pytest.mark.parametrize("n", [0.0, 1.0, 2.0, 3.0, -1.0, 0.5])
+def test_pow_constant(n):
+    assert value_and_grad(lambda x: x**n)(4.0) == (4.0**n, n * 4.0 ** (n - 1))

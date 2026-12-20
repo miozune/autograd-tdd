@@ -37,6 +37,11 @@ class Dual:
     def __rtruediv__(self, other):
         return _lift(other) / self
 
+    def __pow__(self, other):
+        return Dual(
+            self.value**other, other * self.value ** (other - 1) * self.deriv
+        )
+
     def __neg__(self):
         return Dual(-self.value, -self.deriv)
 
