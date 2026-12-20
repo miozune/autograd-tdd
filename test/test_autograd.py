@@ -207,11 +207,13 @@ def test_cube():
     g = value_and_grad(cube)
     assert g(1) == (1, 3)
     assert g(3) == (27, 27)
+    assert g(-3) == (-27, 27)
 
 def test_square_inverse():
     g = value_and_grad(square_inverse)
     assert g(1) == (1, -2)
     assert g(3) == (pytest.approx(1/9), pytest.approx(-2/27))
+    assert g(-3) == (pytest.approx(1/9), pytest.approx(2/27))
 
 def test_power_one():
     g = value_and_grad(power_one)
