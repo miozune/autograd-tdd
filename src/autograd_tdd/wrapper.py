@@ -52,6 +52,16 @@ class Wrapper:
             raise ValueError
         return Wrapper(self.x, np.log(other)*other**self.x)
 
+    def log2(self):
+        if self.x <= 0:
+            raise ValueError
+        return Wrapper(self.x, 1/(self.x * np.log(2)))
+
+    def log(self):
+        if self.x <= 0:
+            raise ValueError
+        return Wrapper(self.x, 1/self.x)
+
 def _wrap(x):
     if isinstance(x, Wrapper):
         return x
