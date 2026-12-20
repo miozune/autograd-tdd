@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from autograd_tdd import grad, log, value_and_grad
+from autograd_tdd import cos, grad, log, sin, tan, value_and_grad
 
 
 def test_grad_returns_function():
@@ -135,3 +135,18 @@ def test_log(x, n):
 def test_log_non_positive(x):
     with pytest.raises(ValueError):
         grad(lambda x: log(x, 2.0))(x)
+
+
+@pytest.mark.parametrize(
+    "f, expected_f, expected_df",
+    [
+        (sin, np.sin, np.cos),
+        (cos, np.cos, lambda x: -np.sin(x)),
+        (tan, np.tan, lambda x: 1 / np.cos(x) ** 2),
+    ],
+)
+@pytest.mark.parametrize("x", [-1.0, 0.0, 0.5, 2.0])
+def test_trigonometric(f, expected_f, expected_df, x):
+    value, dx = value_and_grad(f)(x)
+    assert value == pytest.approx(expected_f(x))
+    assert dx == pytest.approx(expected_df(x))

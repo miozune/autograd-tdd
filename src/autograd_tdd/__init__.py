@@ -84,3 +84,18 @@ def value_and_grad(f):
         return np.float64(y), np.float64(0)
 
     return wrapped
+
+
+def sin(x):
+    x = _lift(x)
+    return Dual(np.sin(x.value), np.cos(x.value) * x.deriv)
+
+
+def cos(x):
+    x = _lift(x)
+    return Dual(np.cos(x.value), -np.sin(x.value) * x.deriv)
+
+
+def tan(x):
+    x = _lift(x)
+    return Dual(np.tan(x.value), x.deriv / np.cos(x.value) ** 2)
