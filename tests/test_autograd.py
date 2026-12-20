@@ -20,3 +20,7 @@ def test_grad_result_is_float64():
 
 def test_constant_function():
     assert grad(lambda x: 5.0)(3.0) == 0
+
+
+def test_identity_function():
+    assert grad(lambda x: x)(3.0) == 1
