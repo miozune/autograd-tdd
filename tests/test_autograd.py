@@ -1,3 +1,5 @@
+import numpy as np
+
 from autograd_tdd import grad, value_and_grad
 
 
@@ -9,3 +11,8 @@ def test_value_and_grad_returns_function_returning_tuple():
     result = value_and_grad(lambda x: x)(1.0)
     assert isinstance(result, tuple)
     assert len(result) == 2
+
+
+def test_grad_result_is_float64():
+    assert isinstance(grad(lambda x: x)(1.0), np.float64)
+    assert isinstance(value_and_grad(lambda x: x)(1.0)[1], np.float64)
