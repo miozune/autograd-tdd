@@ -98,3 +98,9 @@ def test_rpow_positive_constant(n):
 
 def test_rpow_zero():
     assert value_and_grad(lambda x: 0.0**x)(3.0) == (0.0, 0.0)
+
+
+@pytest.mark.parametrize("n", [-0.5, -2.0])
+def test_rpow_negative_constant(n):
+    with pytest.raises(ValueError):
+        grad(lambda x: n**x)(3.0)

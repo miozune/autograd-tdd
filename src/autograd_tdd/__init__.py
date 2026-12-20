@@ -43,6 +43,8 @@ class Dual:
         )
 
     def __rpow__(self, other):
+        if other < 0:
+            raise ValueError("base must be non-negative")
         value = other**self.value
         if other == 0:
             return Dual(value, 0)
