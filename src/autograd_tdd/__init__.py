@@ -44,6 +44,8 @@ class Dual:
 
     def __rpow__(self, other):
         value = other**self.value
+        if other == 0:
+            return Dual(value, 0)
         return Dual(value, np.log(other) * value * self.deriv)
 
     def __neg__(self):

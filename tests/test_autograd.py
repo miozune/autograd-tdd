@@ -94,3 +94,7 @@ def test_rpow_positive_constant(n):
     value, dx = value_and_grad(lambda x: n**x)(3.0)
     assert value == pytest.approx(n**3.0)
     assert dx == pytest.approx(np.log(n) * n**3.0)
+
+
+def test_rpow_zero():
+    assert value_and_grad(lambda x: 0.0**x)(3.0) == (0.0, 0.0)
