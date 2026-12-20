@@ -43,6 +43,8 @@ class Wrapper:
     def __rpow__(self, other):
         if other == 0:
             return Wrapper(self.x, 0)
+        if other < 0:
+            raise ValueError
         return Wrapper(self.x, np.log(other)*other**self.x)
 
 def _wrap(x):
