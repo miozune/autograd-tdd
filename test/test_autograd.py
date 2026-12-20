@@ -101,7 +101,7 @@ def complex_function_4(x):
     return np.sin(x)**2 + np.cos(x)**2
 
 def complex_function_5(x):
-    return (x ** 2 + 1) ** 1/2
+    return (x ** 2 + 1) ** .5
 
 # ---------- Tests ----------
 
