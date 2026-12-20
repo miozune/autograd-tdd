@@ -1,3 +1,6 @@
+import numpy as np
+
+
 class Wrapper:
     def __init__(self, x, grad) -> None:
         self.x = x
@@ -35,7 +38,7 @@ class Wrapper:
         return Wrapper(self.x, other * self.x ** (other-1))
 
     def __rpow__(self, other):
-        return Wrapper(self.x, )
+        return Wrapper(self.x, np.log(other)*other**self.x)
 
 def _wrap(x):
     if isinstance(x, Wrapper):
