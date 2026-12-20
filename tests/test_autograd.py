@@ -40,3 +40,7 @@ def test_add_self_three_times():
 
 def test_sub_constant():
     assert value_and_grad(lambda x: x - 2.0)(3.0) == (1.0, 1.0)
+
+
+def test_rsub_constant():
+    assert value_and_grad(lambda x: 2.0 - x)(3.0) == (-1.0, -1.0)

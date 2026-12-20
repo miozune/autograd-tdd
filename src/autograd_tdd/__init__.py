@@ -14,6 +14,9 @@ class Dual:
         other = _lift(other)
         return Dual(self.value - other.value, self.deriv - other.deriv)
 
+    def __rsub__(self, other):
+        return _lift(other) - self
+
 
 def _lift(x):
     return x if isinstance(x, Dual) else Dual(x, 0)
