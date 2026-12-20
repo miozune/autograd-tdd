@@ -83,6 +83,9 @@ def exp_zero(x):
 def exp_negative(x):
     return (-2) ** x
 
+def exp_self(x):
+    return x ** x
+
 # ---------- Tests ----------
 
 def test_grad_is_defined():
@@ -213,3 +216,8 @@ def test_exp_negative():
     g = grad(exp_negative)
     with pytest.raises(ValueError):
         g(1)
+
+def test_exp_self():
+    g = grad(exp_self)
+    assert g(1) == pytest.approx(np.log(2))
+    assert g(3) == pytest.approx(np.log(4)*27)
