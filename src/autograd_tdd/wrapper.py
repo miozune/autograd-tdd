@@ -62,6 +62,24 @@ class Wrapper:
             raise ValueError
         return Wrapper(self.x, 1/self.x)
 
+    def sin(self):
+        return Wrapper(self.x, np.cos(self.x))
+
+    def cos(self):
+        return Wrapper(self.x, -np.sin(self.x))
+
+    def tan(self):
+        return Wrapper(self.x, 1/np.cos(self.x)**2)
+
+    def sinh(self):
+        return Wrapper(self.x, np.cosh(self.x))
+
+    def cosh(self):
+        return Wrapper(self.x, np.sinh(self.x))
+    
+    def tanh(self):
+        return Wrapper(self.x, 1/np.cosh(self.x)**2)
+
 def _wrap(x):
     if isinstance(x, Wrapper):
         return x
